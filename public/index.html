@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Tracker</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🌐</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" id="conn-dot"></span>
+    <h1>WORLD TRACKER</h1>
+    <span class="sub" id="conn-label">connecting…</span>
+  </div>
+
+  <div class="clocks" id="clocks"></div>
+
+  <div class="sources" id="sources"></div>
+</header>
+
+<main>
+  <section class="panel" id="panel-equities">
+    <h2>Equity Indices <span class="hint">last vs. previous close</span></h2>
+    <div class="grid" data-group="equities"></div>
+  </section>
+
+  <div class="row">
+    <section class="panel" id="panel-rates">
+      <h2>Government Yields</h2>
+      <div class="grid narrow" data-group="rates"></div>
+    </section>
+    <section class="panel" id="panel-vol">
+      <h2>Volatility</h2>
+      <div class="grid narrow" data-group="vol"></div>
+    </section>
+  </div>
+
+  <div class="row">
+    <section class="panel">
+      <h2>Foreign Exchange</h2>
+      <div class="grid" data-group="fx"></div>
+    </section>
+    <section class="panel">
+      <h2>Commodities</h2>
+      <div class="grid" data-group="commodities"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Crypto <span class="hint">real-time · Binance websocket</span></h2>
+    <div class="grid" data-group="crypto"></div>
+  </section>
+
+  <div class="row">
+    <section class="panel curve-panel">
+      <h2>US Treasury Curve <span class="hint" id="curve-asof"></span></h2>
+      <div id="curve"></div>
+      <div class="legend">
+        <span><i class="swatch now"></i>today</span>
+        <span><i class="swatch prior"></i>~1 month ago</span>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Macro &amp; Credit <span class="hint">FRED · daily</span></h2>
+      <div class="grid narrow" id="macro"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>World Wire <span class="hint">GDELT · global news, 15-min refresh</span></h2>
+    <ul class="wire" id="wire"></ul>
+  </section>
+</main>
+
+<footer>
+  <div class="prov-key">
+    <span><i class="badge live">LIVE</i> real-time websocket</span>
+    <span><i class="badge delayed">DLY</i> ~15 min delayed</span>
+    <span><i class="badge eod">MM-DD</i> official close for that date</span>
+  </div>
+  <span>Binance · Yahoo Finance · FRED (St. Louis Fed) · ECB · GDELT.
+  Personal use only — not licensed for redistribution, and not investment advice.</span>
+</footer>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

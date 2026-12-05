@@ -1,0 +1,11 @@
+{
+  "name": "world-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live global markets dashboard — zero dependencies, no API keys.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
